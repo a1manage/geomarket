@@ -32,7 +32,12 @@ electro_get_header( $header_style ); ?>
 
 			//get_template_part( 'templates/contents/content', 'page' );
 			// ZZZZZ
+			$homepage_title_filter = static function ( $title ) {
+				return esc_html__( 'Geophysical Equipment and Geophysical Services Global Marketplace', 'a1-geo' );
+			};
+			add_filter( 'electro_page_title', $homepage_title_filter );
 			get_template_part( 'templates/contents/content', 'page' );
+			remove_filter( 'electro_page_title', $homepage_title_filter );
 			?>
 			<div class="stretch-full-width slider-block no-lazyload" style="background-image:url(<?php echo esc_url( get_theme_file_uri( 'assets/img/bg.jpg' ) ); ?>); background-position: center bottom; background-size: cover;">
 				<div class="container">
@@ -42,7 +47,7 @@ electro_get_header( $header_style ); ?>
 							
 							<!-- USE THIS REPLACED COLUMN STRUCTURE -->
 							<div class="col-12 col-sm-12 col-md-6 col-lg-6 pt-3">
-								<p class="home-p-1"><b>The leading buyer’s guide for geophysicists and geologists worldwide.</b></p>
+								<h1 class="home-p-1"><b>Geophysical Equipment and Geophysical Services Global Marketplace</b></h1>
 							</div>
 							
 						</div>						

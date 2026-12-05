@@ -103,7 +103,12 @@ function do_action( ...$args ) {}
 function electro_acf_home_v11_get_header_style() { return false; }
 function electro_get_header( $style ) {}
 function a1geo_get_page_description( $id ) { return ''; }
-function get_template_part( ...$args ) {}
+function add_filter( $hook, $callback ) { $GLOBALS['filters'][$hook] = $callback; }
+function remove_filter( $hook, $callback ) { unset( $GLOBALS['filters'][$hook] ); }
+function get_template_part( ...$args ) {
+	$title = isset( $GLOBALS['filters']['electro_page_title'] ) ? $GLOBALS['filters']['electro_page_title']( 'Home' ) : 'Home';
+	echo '<h1 class="entry-title">' . $title . '</h1>';
+}
 function get_theme_file_uri( $path ) { return '/' . $path; }
 function esc_url( $url ) { return $url; }
 function wp_strip_all_tags( $value ) { return strip_tags( $value ); }
@@ -154,6 +159,7 @@ expect_visibility( ! $GLOBALS['wp_query']->is_404, 'Unrelated pages remain acces
 ob_start();
 require dirname( __DIR__ ) . '/template-homepage-a1geo.php';
 $home = ob_get_clean();
+expect_visibility( 1 === substr_count( $home, '<h1 class="entry-title">Geophysical Equipment and Geophysical Services Global Marketplace</h1>' ) && ! isset( $GLOBALS['filters']['electro_page_title'] ), 'The homepage H1 must contain the requested title without affecting other page titles.' );
 expect_visibility( false === strpos( $home, 'href="https://example.test/seismic-instruments/"' ), 'A hidden child must not appear on the homepage.' );
 expect_visibility( false !== strpos( $home, 'href="https://example.test/seismic-services/"' ), 'Visible categories must remain on the homepage.' );
 $GLOBALS['meta'][24] = '1';
