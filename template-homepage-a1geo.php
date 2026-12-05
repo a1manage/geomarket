@@ -65,6 +65,7 @@ electro_get_header( $header_style ); ?>
 			</div>	
 			
 			<div class="row g-2 gx-2 row-cols-1 row-cols-md-2 rows-cols-lg-4 row-cols-xl-4" style="margin-top:10px;">
+				<?php if ( ! a1geo_category_hidden_from_visitor( 22 ) ) : ?>
 				<div class="col d-flex flex-column" >										
 					<div class="custom-brand-with-category cat-instrument">
 						<div class="category-title"><h4 class="me-2 mb-0 fw-bold cat-title">Instruments</h4></div>
@@ -92,6 +93,9 @@ electro_get_header( $header_style ); ?>
 									});
 								
 									foreach($categories as $category) {
+										if ( a1geo_category_hidden_from_visitor( $category->term_id ) ) {
+											continue;
+										}
 										echo '<li>';										
 										$product_text = ' instruments';
 										if ($category->count <= 1) {
@@ -105,6 +109,8 @@ electro_get_header( $header_style ); ?>
 						</div>
 					</div>
 				</div>
+				<?php endif; ?>
+				<?php if ( ! a1geo_category_hidden_from_visitor( 24 ) ) : ?>
 				<div class="col d-flex flex-column">					
 					<div class="custom-brand-with-category cat-service">
 						<div class="category-title"><h4 class="me-2 mb-0 fw-bold cat-title">Geophysics Services</h4></div>
@@ -133,6 +139,9 @@ electro_get_header( $header_style ); ?>
 									});
 					
 					foreach($categories as $category) {
+						if ( a1geo_category_hidden_from_visitor( $category->term_id ) ) {
+							continue;
+						}
 						echo '<li>';						
 						$product_text = ' services';
 						if ($category->count <= 1) {
@@ -146,6 +155,8 @@ electro_get_header( $header_style ); ?>
 						</div>
 					</div>
 				</div>
+				<?php endif; ?>
+				<?php if ( ! a1geo_category_hidden_from_visitor( 88 ) ) : ?>
 				<div class="col d-flex flex-column">					
 					<div class="custom-brand-with-category cat-application">
 						<div class="category-title"><h4 class="me-2 mb-0 fw-bold cat-title">Application services</h4></div>
@@ -159,11 +170,16 @@ electro_get_header( $header_style ); ?>
 												 'orderby' => 'id');
 									$categories = get_categories($args);
 									
-									$tmpCategory = $categories[12];
-									$categories[12] = $categories[11];
-									$categories[11] = $tmpCategory;
+									if ( isset( $categories[11], $categories[12] ) ) {
+										$tmpCategory = $categories[12];
+										$categories[12] = $categories[11];
+										$categories[11] = $tmpCategory;
+									}
 
 									foreach($categories as $category) {
+										if ( a1geo_category_hidden_from_visitor( $category->term_id ) ) {
+											continue;
+										}
 										echo '<li>';
 										$product_text = ' items';
 										if ($category->count <= 1) {
@@ -177,6 +193,8 @@ electro_get_header( $header_style ); ?>
 						</div>
 					</div>
 				</div>
+				<?php endif; ?>
+				<?php if ( ! a1geo_category_hidden_from_visitor( 26 ) ) : ?>
 				<div class="col d-flex flex-column">				
 					<div class="custom-brand-with-category cat-other" >
 						<div class="category-title"><h4 class="me-2 mb-0 fw-bold cat-title">Others</h4></div>
@@ -204,6 +222,9 @@ electro_get_header( $header_style ); ?>
 					});
 								
 									foreach($categories as $category) {
+										if ( a1geo_category_hidden_from_visitor( $category->term_id ) ) {
+											continue;
+										}
 										echo '<li>';										
 										$product_text = ' products';
 										if ($category->count <= 1) {
@@ -217,21 +238,30 @@ electro_get_header( $header_style ); ?>
 						</div>
 					</div>
 				</div>
+				<?php endif; ?>
 			</div>
 			
 			<div class="row" style="margin-top:10px;">
 				<div class="col col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12 d-flex flex-column">
+					<?php if ( ! a1geo_category_hidden_from_visitor( 22 ) ) : ?>
 					<h3>Geophysical Instruments</h3>
 					<p>Encompasses hardware and devices across various methods, including seismic instruments, resistivity/IP instruments, TEM instruments, EM instruments, magnetometers, radiometric equipment, GPR units, airborne geophysical systems, and well logging tools.</p>
+					<?php endif; ?>
 
+					<?php if ( ! a1geo_category_hidden_from_visitor( 24 ) ) : ?>
 					<h3>Geophysical Survey Services</h3>
 					<p>Covers field acquisition and technical consulting across all methodologies, including seismic, resistivity/IP, TEM, EM, magnetic, radiometric, GPR, airborne, and well logging services, as well as associated geophysical data processing and interpretation.</p>
+					<?php endif; ?>
 
+					<?php if ( ! a1geo_category_hidden_from_visitor( 88 ) ) : ?>
 					<h3>Geophysical Applications</h3>
 					<p>Outlines the geological and engineering problems addressed using geophysical techniques. Applications include groundwater exploration, civil engineering geology, mineral exploration, archaeological investigations, environmental and landfill site investigations, geohazard assessments, geological and infrastructure mapping, oil and gas exploration, thermal and geothermal surveys, structural and dam monitoring, and geophysical education and training.</p>
+					<?php endif; ?>
 
+					<?php if ( ! a1geo_category_hidden_from_visitor( 26 ) ) : ?>
 					<h3>Others</h3>
 					<p>Covers geophysical products and services beyond the core categories, including geophysical software, instrument rentals, secondhand or used equipment, geophysical cables, geophones, seismic energy sources, winches, and auxiliary field accessories.</p>
+					<?php endif; ?>
 				</div>
 			</div>
 			<div class="row" style="margin-top:10px;">

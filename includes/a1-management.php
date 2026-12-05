@@ -7,6 +7,7 @@ define( 'A1_INC_DIR', get_stylesheet_directory() . '/includes/' );
  */
 $a1_management_includes = [    	
     'a1-mgt-vendor-categories.php', // Vendor category management
+    'a1-mgt-category-visibility.php', // Public product category visibility
     'a1-mgt-billable-summary.php', // Billable summary
     'a1-mgt-vendor-invoices.php', // Vendor invoices management
     'a1-mgt-category-fees.php', // Category fee management 
@@ -167,6 +168,15 @@ function register_a1_management_menu_system() {
 		'manage_woocommerce',
 		'vendor-categories',
 		'render_vendor_categories_page'
+	);
+
+	add_submenu_page(
+		'a1-management',
+		__( 'Category Visibility', 'a1-geo' ),
+		__( 'Category Visibility', 'a1-geo' ),
+		'manage_options',
+		'a1-category-visibility',
+		'a1geo_render_category_visibility_page'
 	);
 
     add_submenu_page(
@@ -1132,7 +1142,6 @@ function register_vendor_category_fee_menu() {
 if ( ! class_exists( 'WP_List_Table' ) ) {
     require_once ABSPATH . 'wp-admin/includes/class-wp-list-table.php';
 }
-
 
 
 
