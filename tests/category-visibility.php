@@ -175,6 +175,10 @@ expect_visibility( false === strpos( $home, 'cat-other"' ) && substr_count( $hom
 
 $GLOBALS['roles'] = array( 'shop_manager' );
 expect_visibility( a1geo_category_hidden_from_visitor( 101 ), 'Non-administrators must not see hidden categories even when they have management capabilities.' );
+$GLOBALS['roles'] = array( 'seller' );
+expect_visibility( ! a1geo_category_hidden_from_visitor( 101 ), 'Dokan seller-role vendors must see hidden categories.' );
+$GLOBALS['roles'] = array( 'vendor' );
+expect_visibility( ! a1geo_category_hidden_from_visitor( 101 ), 'Users with the vendor role must see hidden categories.' );
 $GLOBALS['roles'] = array( 'administrator' );
 expect_visibility( a1geo_category_is_hidden( 101 ) && ! a1geo_category_hidden_from_visitor( 101 ), 'Administrator access must not change the stored visibility setting.' );
 ob_start();

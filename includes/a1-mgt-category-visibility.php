@@ -20,7 +20,8 @@ function a1geo_category_is_hidden( $term_id ) {
 
 function a1geo_can_view_hidden_categories() {
 	$user = wp_get_current_user();
-	return in_array( 'administrator', (array) $user->roles, true );
+	$allowed_roles = array( 'administrator', 'seller', 'vendor' );
+	return (bool) array_intersect( $allowed_roles, (array) $user->roles );
 }
 
 function a1geo_category_hidden_from_visitor( $term_id ) {
